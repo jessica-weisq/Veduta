@@ -70,6 +70,8 @@
 
   const views = { walk: $(".view-walk"), photos: $(".view-inside"), street: $(".view-street") };
   const buttons = { walk: $(".mode-walk"), photos: $(".mode-inside"), street: $(".mode-street") };
+  // Keep the photos tab for uploaded projects, but not the sample demo or its full-screen view.
+  buttons.photos.hidden = !T.isEmbed;
   const editBtn = $(".mode-edit");
   const planCard = $(".app-plan"), planShow = $(".plan-show");
   let mode = null, insideMode = P.startView === "photos" ? "photos" : "walk", lastRoom = P.startRoom || P.entryRoom;

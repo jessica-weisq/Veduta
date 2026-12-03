@@ -30,7 +30,7 @@ export function Demo() {
             <h1 className="demo-title">Demo: a sample flat</h1>
             <p className="demo-text">
               A finished walk-through of a seventh-floor flat in Mayfair, made from its floor plan and listing photos.
-              Walk round it in 3D, open the photos in 3D, step out to the street, or redesign a room.
+              Walk round it in 3D, step out to the street, or redesign a room.
             </p>
           </div>
           <div className="demo-actions">

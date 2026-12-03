@@ -450,3 +450,37 @@ body.plan-large .rv-bar { max-width: calc(100% - 2 * var(--gap) - min(62vw, 760p
 .rm-note[hidden] { display: none; }
 .rm-made { opacity: 0.7; }
 .rm-made:not(:empty)::before { content: '· '; }
+/* Phones: placing hotspots is a desktop job */
+@media (max-width: 760px) { .mode-edit { display: none; } }
+
+/* ---- Phones ----
+   Only narrow screens: tablets and desktops keep the layout above. */
+@media (max-width: 640px) {
+  /* the style buttons become one row under the view tabs; swipe it sideways for more */
+  .w3-style {
+    left: 0; right: 0; top: 136px; max-width: none; padding: 0 var(--gap);
+    flex-direction: row; align-items: center; overflow-x: auto; scrollbar-width: none; pointer-events: none;
+  }
+  .w3-style::-webkit-scrollbar { display: none; }
+  .w3-style > * { flex: none; pointer-events: auto; }
+  /* the room dock: viewpoints in one swipeable row, smaller photos */
+  .w3-dock { gap: 8px; }
+  .w3-views { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .w3-views::-webkit-scrollbar { display: none; }
+  .w3-views button { flex: none; }
+  .w3-photos { padding: 8px; }
+  .w3-photos-title { margin-bottom: 6px; font-size: 12px; }
+  .w3-thumbs img, .w3-thumbs button img { width: 72px; height: 48px; }
+  .w3-help { z-index: 4; }
+  /* Street: Go inside sits on the left so the Floor plan button stays clear */
+  .sv-ext .tx-enter { align-self: flex-start; }
+}
+@media (max-width: 640px) and (pointer: coarse) {
+  .w3-joy { width: 96px; height: 96px; }
+  .w3 .w3-dock { bottom: calc(var(--gap) + 108px); }
+}
+/* short phone screens (and the demo page's frame): drop the subtitle to give the room more space */
+@media (max-width: 640px) and (max-height: 620px) {
+  .app-sub { display: none; }
+  .w3-style { top: 104px; }
+}
